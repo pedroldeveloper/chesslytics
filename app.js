@@ -431,7 +431,25 @@ function renderDashboard() {
     const accuracies = subset.filter(game => game.analysis).map(game => game.analysis.ownAccuracy).filter(Number.isFinite);
     return { color, subset, wins, draws, losses, acc: average(accuracies) };
   });
-  $('#colorStats').innerHTML = colorData.map(item => `<div class="color-stat"><strong>${item.color === 'w' ? 'Brancas' : 'Pretas'}</strong><div>${item.subset.length} partidas<br>${item.wins} V · ${item.draws} E · ${item.losses} D<br>Precisão própria: ${formatPercent(item.acc)}</div></div>`).join('');
+  $('#colorStats').innerHTML = colorData.map(item => {
+    const resultCount = item.wins + item.draws + item.losses;
+    const resultTotal = resultCount || 1;
+    const colorName = item.color === 'w' ? 'Brancas' : 'Pretas';
+    return `<section class="color-stat">
+      <div class="color-stat-heading"><strong>${colorName}</strong><span>${item.subset.length} partidas</span></div>
+      <div class="color-stat-results">
+        <div><strong>${item.wins}</strong><span>Vitórias</span></div>
+        <div><strong>${item.draws}</strong><span>Empates</span></div>
+        <div><strong>${item.losses}</strong><span>Derrotas</span></div>
+      </div>
+      <div class="color-stat-bar" role="img" aria-label="${item.wins} vitórias, ${item.draws} empates e ${item.losses} derrotas">
+        <i class="color-win" style="width:${item.wins / resultTotal * 100}%"></i>
+        <i class="color-draw" style="width:${item.draws / resultTotal * 100}%"></i>
+        <i class="color-loss" style="width:${item.losses / resultTotal * 100}%"></i>
+      </div>
+      <div class="color-stat-accuracy"><span>Precisão própria</span><strong>${formatPercent(item.acc)}</strong></div>
+    </section>`;
+  }).join('');
 
   const openings = new Map();
   analyzed.forEach(game => {
