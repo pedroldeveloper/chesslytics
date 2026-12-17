@@ -263,3 +263,74 @@ select{background:#211630;color:#f6edff;border:1px solid #594176;border-radius:9
   .games-filters select{max-width:160px}
   .coach-overview-heading,.coach-card-heading{align-items:flex-start}
 }
+
+/* Monochrome foundation with restrained lavender accents */
+:root{
+  --bg:#08090b;
+  --surface:#101113;
+  --surface-2:#151619;
+  --surface-3:#1b1c20;
+  --line:#292a2f;
+  --text:#f4f4f5;
+  --muted:#a1a1aa;
+  --faint:#73747d;
+  --accent:#a78bfa;
+  --green:#69c99c;
+  --amber:#e8bb70;
+  --red:#e47e88;
+  --blue:#8fa9ca;
+}
+body{
+  background:radial-gradient(ellipse at 50% -25%,rgba(255,255,255,.055),transparent 48%),var(--bg);
+}
+.topbar{border-color:#25262a}
+.brand-mark{width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px #ffffff12}
+.brand-light{color:#f4f4f5}
+.eyebrow,.search-hint{color:#aaaab2}
+h1 span{color:#b8b8c0}
+.icon-button{border-color:#303137;background:#121315;color:#d4d4d8}
+.icon-button:hover,.text-button:hover{border-color:#8e72d8;color:#c7b4ff;background:#1a1820}
+.search-form{border-color:#34353b;background:#101113;box-shadow:0 16px 48px #0008}
+.input-prefix{color:#a78bfa}
+.search-form button,.primary-small{background:#ededf0;color:#111114;box-shadow:none}
+.search-form button:hover,.primary-small:hover{background:#fff}
+.status-panel,.metric-card,.panel,.game-row,.status-actions .text-button,
+.color-stat,.diagnostic,.move-summary,.detail-box,.review-note,
+.history-item,.settings-section,.history-section{
+  background:#101113;border-color:#292a2f;box-shadow:none
+}
+.feature-card{background:#141518;border-color:#303137}
+.progress-track{background:#292a2f}
+.progress-fill{background:#a78bfa}
+.game-row:hover,.game-row.selected{border-color:#7662ab;background:#16151a;box-shadow:0 0 0 2px #a78bfa18}
+.game-score strong,.review-header a,.review-actions a,.subtle-link{color:#b9a4fa}
+.board{border-color:#25262a;background:#303136}
+.square.light{background:#d9d9dc;color:#1b1b1e}
+.square.dark{background:#55565c;color:#f7f7f8}
+.board-controls button{background:#141518;border-color:#303137;color:#e4e4e7}
+.board-controls button:hover{border-color:#8e72d8;color:#c7b4ff;background:#1a1820}
+.move-summary{background:#131416}
+.move-summary .label,.best-line strong{color:#b9a4fa}
+.coach-overview,.coach-card{
+  border-color:#343238;
+  background:linear-gradient(145deg,#141416,#101113);
+  box-shadow:0 12px 34px #0006;
+}
+.coach-banner{filter:saturate(.48) brightness(.78)}
+.coach-avatar{border-color:#514665;background:#171619}
+.coach-kicker{color:#c0afe8}
+.coach-source,.coach-actor{color:#d0c5e8;background:#1b1920;border-color:#37323f}
+.coach-overview-stats>div,.coach-reason,.coach-better,.coach-variation,.coach-focus{
+  background:#111214;border-color:#2a2b30
+}
+.coach-overview-stats strong,.coach-better strong{color:#c1aaff}
+.coach-highlight{background:#142019;border-color:#294333}
+.coach-highlight-warning{background:#211817;border-color:#4a342e}
+.coach-ply{background:#19171e;border-color:#393340;color:#eee9f7}
+:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+@media(max-width:680px){
+  .app-shell{padding-left:18px;padding-right:18px}
+  .topbar{height:72px}
+  .brand{gap:9px;font-size:22px}
+  .brand-mark{width:32px;height:32px}
+}
