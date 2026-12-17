@@ -571,20 +571,26 @@ function renderGames() {
   }).join('');
 }
 
-function renderBoard(fen, lastMove) {
+function renderBoard(fen, lastMove, playerColor = 'w') {
   const chess = new Chess(fen);
   const board = chess.board();
   const files = 'abcdefgh';
   const html = [];
-  board.forEach((row, rowIndex) => row.forEach((piece, colIndex) => {
-    const square = `${files[colIndex]}${8 - rowIndex}`;
-    const isLight = (rowIndex + colIndex) % 2 === 1;
-    const isLast = lastMove && (square === lastMove.from || square === lastMove.to);
-    const coordinate = colIndex === 0 ? `<span class="coord">${8 - rowIndex}</span>` : '';
-    const pieceGlyph = piece ? `<span class="piece ${piece.color === 'w' ? 'piece-white' : 'piece-black'}">${PIECES[piece.color][piece.type]}</span>` : '';
-    const fileLabel = rowIndex === 7 ? `<span class="coord file-coord">${files[colIndex]}</span>` : '';
-    html.push(`<div class="square ${isLight ? 'light' : 'dark'} ${isLast ? (square === lastMove.to ? 'last-to' : 'last-from') : ''}">${pieceGlyph}${coordinate}${fileLabel}</div>`);
-  }));
+  const isFlipped = playerColor === 'b';
+  for (let displayRow = 0; displayRow < 8; displayRow += 1) {
+    const rowIndex = isFlipped ? 7 - displayRow : displayRow;
+    for (let displayCol = 0; displayCol < 8; displayCol += 1) {
+      const colIndex = isFlipped ? 7 - displayCol : displayCol;
+      const piece = board[rowIndex][colIndex];
+      const square = `${files[colIndex]}${8 - rowIndex}`;
+      const isLight = (rowIndex + colIndex) % 2 === 1;
+      const isLast = lastMove && (square === lastMove.from || square === lastMove.to);
+      const coordinate = displayCol === 0 ? `<span class="coord">${8 - rowIndex}</span>` : '';
+      const pieceGlyph = piece ? `<span class="piece ${piece.color === 'w' ? 'piece-white' : 'piece-black'}">${PIECES[piece.color][piece.type]}</span>` : '';
+      const fileLabel = displayRow === 7 ? `<span class="coord file-coord">${files[colIndex]}</span>` : '';
+      html.push(`<div class="square ${isLight ? 'light' : 'dark'} ${isLast ? (square === lastMove.to ? 'last-to' : 'last-from') : ''}">${pieceGlyph}${coordinate}${fileLabel}</div>`);
+    }
+  }
   $('#reviewBoard').innerHTML = html.join('');
 }
 
@@ -642,6 +648,10 @@ function renderReview(game) {
   const evalValue = selectedMove ? selectedMove.evalAfterWhite : analysis.moves[0]?.evalBeforeWhite;
   const ownOfficial = ownOfficialAccuracy(game);
   const opponentColor = analysis.color === 'w' ? 'b' : 'w';
+  const playerSideName = analysis.color === 'w' ? 'Brancas' : 'Pretas';
+  const opponentSideName = opponentColor === 'w' ? 'Brancas' : 'Pretas';
+  const playerKing = analysis.color === 'w' ? '♔' : '♚';
+  const opponentKing = opponentColor === 'w' ? '♔' : '♚';
   const opponentAccuracy = opponentColor === 'w' ? analysis.whiteAccuracy : analysis.blackAccuracy;
   const opponentOfficial = opponentColor === 'w' ? analysis.whiteOfficialAccuracy : analysis.blackOfficialAccuracy;
   const needsCoachRefresh = analysis.coachVersion !== 1 || analysis.moves.some(move => !Array.isArray(move.bestLineSan) || !move.bestLineSan.length);
@@ -654,13 +664,18 @@ function renderReview(game) {
   $('#reviewPanel').innerHTML = `
     <div class="review-header"><div><div class="eyebrow">REVISÃO INDIVIDUAL</div><h3>${escapeHtml(getOpponent(game))} · ${formatDate(game.timestamp)}</h3><p>${escapeHtml(formatTimeClass(game.time_class))} · ${analysis.moves.length} movimentos · profundidade ${analysis.depth}</p></div><div class="review-actions"><button class="text-button" type="button" data-reanalyze>${reanalyzeLabel}</button><a href="${escapeHtml(safeGameUrl(game.url))}" target="_blank" rel="noopener">Abrir partida ↗</a></div></div>
     ${renderCoachOverview(analysis)}
+    <div class="review-side-legend" aria-label="Você joga de ${playerSideName.toLowerCase()} e seu adversário joga de ${opponentSideName.toLowerCase()}">
+      <span class="side-indicator"><span class="side-piece ${analysis.color === 'w' ? 'side-piece-light' : 'side-piece-dark'}">${playerKing}</span><span><small>VOCÊ</small><strong>${playerSideName}</strong></span></span>
+      <span class="side-indicator"><span class="side-piece ${opponentColor === 'w' ? 'side-piece-light' : 'side-piece-dark'}">${opponentKing}</span><span><small>ADVERSÁRIO</small><strong>${opponentSideName}</strong></span></span>
+      <span class="side-board-note">Seu lado fica na parte inferior.</span>
+    </div>
     <div class="review-main"><div class="board-wrap"><div id="reviewBoard" class="board"></div><div class="board-controls"><button type="button" data-nav="first" title="Início">|‹</button><button type="button" data-nav="prev" title="Anterior">‹</button><button type="button" data-nav="next" title="Próximo">›</button><button type="button" data-nav="last" title="Fim">›|</button></div></div>
       <div class="move-pane"><div class="move-summary"><span class="label">${selectedMove ? `JOGADA ${ply}/${analysis.moves.length}` : 'POSIÇÃO INICIAL'}</span><strong>${selectedMove ? `${selectedMove.san} · ${selectedMove.categoryLabel}` : 'Início da partida'}</strong><p>${selectedMove ? `Lance de ${selectedMove.color === analysis.color ? 'você' : 'seu adversário'}.` : 'Avance para um lance para receber a análise do treinador.'}</p><p class="best-line">Melhor alternativa: <strong>${escapeHtml(best || '—')}</strong></p></div><div class="move-quality-legend" aria-label="Escala da qualidade dos lances"><span>Melhores</span><i aria-hidden="true"></i><span>Piores</span></div><div class="move-list">${moveButtons || '<p class="empty-note">Sem movimentos válidos.</p>'}</div></div>
     </div>
     ${renderCoachCard(selectedMove, analysis)}
     <div class="analysis-details"><div class="detail-box"><span>AVALIAÇÃO DA POSIÇÃO</span><strong>${formatEval(evalValue)}</strong></div><div class="detail-box"><span>PERDA ESTIMADA</span><strong>${formatLoss(selectedMove?.lossCp)}</strong></div><div class="detail-box"><span>SUA PRECISÃO CALCULADA</span><strong>${formatPercent(analysis.ownAccuracy)}</strong></div><div class="detail-box"><span>PRECISÃO DO ADVERSÁRIO</span><strong>${formatPercent(opponentAccuracy)}</strong></div><div class="detail-box"><span>SUA PRECISÃO OFICIAL</span><strong>${ownOfficial === null ? 'Não disponível' : formatPercent(ownOfficial)}</strong></div><div class="detail-box"><span>PRECISÃO OFICIAL DO ADVERSÁRIO</span><strong>${opponentOfficial === null ? 'Não disponível' : formatPercent(opponentOfficial)}</strong></div></div>
     <p class="review-note">Stockfish local · profundidade ${analysis.depth}. Precisão: média exponencial das perdas do jogador.</p>`;
-  renderBoard(fen, selectedMove);
+  renderBoard(fen, selectedMove, analysis.color);
 }
 
 async function showHistory() {
