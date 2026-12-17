@@ -334,3 +334,21 @@ h1 span{color:#b8b8c0}
   .brand{gap:9px;font-size:22px}
   .brand-mark{width:32px;height:32px}
 }
+/* Keep black dominant; deep purple only marks small interactive states */
+:root{--bg:#050506;--surface:#0c0c0e;--surface-2:#111113;--surface-3:#171719;--line:#242427;--accent:#514064;--muted:#a4a4aa;--faint:#717177}
+body{background:radial-gradient(ellipse at 50% -28%,rgba(255,255,255,.035),transparent 45%),#050506}
+.brand-mark{filter:saturate(.55) brightness(.88)}
+.eyebrow,.source-label,.search-hint,.coach-kicker,.coach-source,.coach-actor{color:#a9a9af}
+.input-prefix,.status-head span:last-child,.game-score strong,.review-header a,.review-actions a,.subtle-link,
+.move-summary .label,.best-line strong,.coach-overview-stats strong,.coach-better strong{color:#d0d0d4}
+.progress-fill{background:#574469}
+.search-form{border-color:#2a2a2e;background:#0c0c0e;box-shadow:0 16px 48px #0009}
+.game-row:hover,.game-row.selected{border-color:#4c3b5d;background:#121114;box-shadow:0 0 0 1px #51406433}
+.icon-button:hover,.text-button:hover,.board-controls button:hover{border-color:#514064;color:#e2d8ed;background:#141216}
+.coach-banner{filter:saturate(.22) brightness(.72)}
+.coach-avatar{filter:saturate(.55)}
+.coach-kicker,.coach-source,.coach-actor{color:#c4c1ca}
+.coach-overview-stats strong,.coach-better strong{color:#d8d5dc}
+.coach-ply{background:#111113;border-color:#29292d;color:#e6e6e8}
+:focus-visible{outline:2px solid #d7d7dc;outline-offset:3px;box-shadow:0 0 0 5px #514064}
+::selection{color:#fff;background:#392d46}
