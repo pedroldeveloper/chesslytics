@@ -647,8 +647,9 @@ function renderReview(game) {
   const needsCoachRefresh = analysis.coachVersion !== 1 || analysis.moves.some(move => !Array.isArray(move.bestLineSan) || !move.bestLineSan.length);
   const reanalyzeLabel = needsCoachRefresh ? 'Gerar linha do treinador' : 'Reanalisar';
   const moveButtons = analysis.moves.map(move => {
-    const moveLabel = move.color === 'w' ? `${Math.floor(move.index / 2) + 1}. ${move.san}` : `${Math.floor(move.index / 2) + 1}… ${move.san}`;
-    return `<button class="move-item ${CATEGORY_CLASS[move.category] || ''} ${move.index + 1 === ply ? 'active' : ''}" type="button" data-ply="${move.index + 1}"><span class="move-no">${move.index + 1}</span><span>${escapeHtml(moveLabel)}</span><span class="move-eval">${escapeHtml(move.categoryLabel)}</span></button>`;
+    const moveNumber = Math.floor(move.index / 2) + 1;
+    const movePrefix = move.color === 'w' ? `${moveNumber}.` : `${moveNumber}…`;
+    return `<button class="move-item ${CATEGORY_CLASS[move.category] || ''} ${move.index + 1 === ply ? 'active' : ''}" type="button" data-ply="${move.index + 1}"><span class="move-no">${movePrefix}</span><span class="move-san">${escapeHtml(move.san)}</span><span class="move-eval">${escapeHtml(move.categoryLabel)}</span></button>`;
   }).join('');
   $('#reviewPanel').innerHTML = `
     <div class="review-header"><div><div class="eyebrow">REVISÃO INDIVIDUAL</div><h3>${escapeHtml(getOpponent(game))} · ${formatDate(game.timestamp)}</h3><p>${escapeHtml(formatTimeClass(game.time_class))} · ${analysis.moves.length} movimentos · profundidade ${analysis.depth}</p></div><div class="review-actions"><button class="text-button" type="button" data-reanalyze>${reanalyzeLabel}</button><a href="${escapeHtml(safeGameUrl(game.url))}" target="_blank" rel="noopener">Abrir partida ↗</a></div></div>

@@ -432,3 +432,51 @@ body{background:radial-gradient(ellipse at 50% -28%,rgba(255,255,255,.035),trans
   .game-score{font-size:11.8px}
   .game-score strong{font-size:14.2px}
 }
+/* Simple single-column move list: color marks the category, not the whole row */
+.move-list{display:flex;flex-direction:column;gap:5px;max-height:280px;overflow:auto}
+.move-item,.move-item.cat-best,.move-item.cat-excellent,.move-item.cat-good,
+.move-item.cat-inaccuracy,.move-item.cat-mistake,.move-item.cat-blunder{
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr) auto;
+  align-items:center;
+  width:100%;
+  min-height:40px;
+  padding:7px 10px;
+  gap:9px;
+  border:1px solid #29292d;
+  border-left:3px solid #44434a;
+  border-radius:7px;
+  background:#101113;
+  color:#e6e6e8;
+  font-size:15.3px;
+  line-height:1.25;
+}
+.move-item.cat-best{border-left-color:var(--move-best)}
+.move-item.cat-excellent{border-left-color:var(--move-excellent)}
+.move-item.cat-good{border-left-color:var(--move-good)}
+.move-item.cat-inaccuracy{border-left-color:var(--move-inaccuracy)}
+.move-item.cat-mistake{border-left-color:var(--move-mistake)}
+.move-item.cat-blunder{border-left-color:var(--move-blunder)}
+.move-item:hover,.move-item.active{background:#18181b;color:#fff;border-top-color:#44434a;border-right-color:#44434a;border-bottom-color:#44434a}
+.move-no{min-width:0;font-size:12.4px;color:#929298}
+.move-san{font-size:15.3px;font-weight:600}
+.move-eval{font-size:11.8px;white-space:nowrap;color:#bdbdc3}
+.move-item.cat-best .move-eval{color:var(--move-best)}
+.move-item.cat-excellent .move-eval{color:var(--move-excellent)}
+.move-item.cat-good .move-eval{color:#a58acb}
+.move-item.cat-inaccuracy .move-eval{color:#da8b90}
+.move-item.cat-mistake .move-eval{color:#f27b83}
+.move-item.cat-blunder .move-eval{color:#ff6677}
+.move-quality-legend{gap:7px;font-size:10.6px;margin:8px 2px 1px}
+.move-quality-legend i{width:48px;height:4px;background:linear-gradient(90deg,#8b75b2,#62576d,#9c646a,#d24b5c)}
+@media(max-width:680px){
+  .move-item,.move-item.cat-best,.move-item.cat-excellent,.move-item.cat-good,
+  .move-item.cat-inaccuracy,.move-item.cat-mistake,.move-item.cat-blunder{
+    grid-template-columns:34px minmax(0,1fr) auto;
+    min-height:38px;
+    padding:6px 8px;
+    font-size:14.2px;
+  }
+  .move-san{font-size:14.2px}
+  .move-eval{font-size:10.6px}
+}
