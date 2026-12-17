@@ -356,3 +356,42 @@ body{background:radial-gradient(ellipse at 50% -28%,rgba(255,255,255,.035),trans
 #usernameInput:focus,#usernameInput:focus-visible{outline:0;box-shadow:none}
 .search-form button{height:42px;padding:0 14px;gap:8px;font-size:12.4px;border-radius:9px;letter-spacing:.035em}
 .search-form .button-arrow{font-size:18px}
+:root{
+  --move-best:#c9b4ff;
+  --move-excellent:#a88be7;
+  --move-good:#8063b1;
+  --move-inaccuracy:#bd666d;
+  --move-mistake:#e34f5b;
+  --move-blunder:#ff3046;
+}
+.move-quality-legend{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#a4a4aa;font:12.4px var(--font);margin:10px 2px 2px}
+.move-quality-legend i{display:block;width:76px;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--move-best),var(--move-excellent),var(--move-good),var(--move-inaccuracy),var(--move-mistake),var(--move-blunder))}
+.move-list{gap:7px}
+.move-item{min-height:46px;gap:10px;padding:9px 10px;border-left:4px solid #303035;font-size:16.5px;color:#ededf0}
+.move-no{min-width:26px;font-size:14.2px;color:#a0a0a6}
+.move-eval{font-size:13px;color:#c5c5ca}
+.move-item:hover,.move-item.active{background:#151518;border-color:#343439;color:#fff}
+.move-item.cat-best{border-left-color:var(--move-best)}
+.move-item.cat-excellent{border-left-color:var(--move-excellent)}
+.move-item.cat-good{border-left-color:var(--move-good)}
+.move-item.cat-inaccuracy{border-left-color:var(--move-inaccuracy)}
+.move-item.cat-mistake{border-left-color:var(--move-mistake)}
+.move-item.cat-blunder{border-left-color:var(--move-blunder)}
+.move-item.cat-best .move-eval{color:var(--move-best)}
+.move-item.cat-excellent .move-eval{color:var(--move-excellent)}
+.move-item.cat-good .move-eval{color:#a58acb}
+.move-item.cat-inaccuracy .move-eval{color:#da8b90}
+.move-item.cat-mistake .move-eval{color:#f27b83}
+.move-item.cat-blunder .move-eval{color:#ff6677}
+.dist-fill.cat-best{background:var(--move-best)}
+.dist-fill.cat-excellent{background:var(--move-excellent)}
+.dist-fill.cat-good{background:var(--move-good)}
+.dist-fill.cat-inaccuracy{background:var(--move-inaccuracy)}
+.dist-fill.cat-mistake{background:var(--move-mistake)}
+.dist-fill.cat-blunder{background:var(--move-blunder)}
+@media(max-width:680px){
+  .move-item{min-height:46px;padding:9px 8px;font-size:15.3px}
+  .move-no{min-width:23px;font-size:13px}
+  .move-eval{font-size:11.8px}
+  .move-quality-legend{font-size:11.8px}
+}
