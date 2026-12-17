@@ -495,3 +495,6 @@ body{background:radial-gradient(ellipse at 50% -28%,rgba(255,255,255,.035),trans
   .side-indicator{padding:4px 7px}
   .side-board-note{flex-basis:100%;margin-left:0;font-size:10.6px}
 }
+.side-board-note{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 11px;border:1px solid #2b292f;border-left:3px solid #514064;border-radius:8px;background:#111113;color:#dedde2;font-size:14.2px;font-weight:600;line-height:1.25}
+.side-board-note span{font-size:19px;color:#aaa0b7;line-height:1}
+@media(max-width:680px){.side-board-note{width:100%;min-height:38px;font-size:14.2px}}
