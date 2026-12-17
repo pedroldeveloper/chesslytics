@@ -15,7 +15,7 @@ const baseMove = {
 test('explica quando o lance coincide com a primeira escolha do motor', () => {
   const feedback = buildCoachFeedback(baseMove, { isPlayerMove: true });
   assert.equal(feedback.title, 'Decisão precisa');
-  assert.match(feedback.explanation, /primeira escolha do Stockfish/);
+  assert.match(feedback.explanation, /primeira escolha do motor/);
   assert.match(feedback.reason, /baixa perda|primeira recomendação|primeira escolha/i);
   assert.deepEqual(feedback.variation, ['Nf3', 'Nc6', 'Bb5']);
 });
@@ -30,7 +30,7 @@ test('explica erro e aponta a alternativa sem afirmar perda material', () => {
   }, { isPlayerMove: true });
   assert.equal(feedback.title, 'Erro: a posição perdeu valor');
   assert.match(feedback.explanation, /165 centipawns/);
-  assert.match(feedback.explanation, /não significa necessariamente que houve perda imediata de material/i);
+  assert.match(feedback.explanation, /não significa perda imediata de material/i);
   assert.match(feedback.betterMove, /Nf3/);
 });
 

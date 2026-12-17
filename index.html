@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#10091c">
   <meta name="description" content="ChessLytics: análise independente de partidas públicas de xadrez com Stockfish local.">
   <title>ChessLytics — análise independente de partidas</title>
+  <link rel="icon" type="image/png" href="assets/chesslytics-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +16,7 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="ChessLytics início">
-        <span class="brand-mark">CL</span>
+        <img class="brand-mark" src="assets/chesslytics-mark.png" alt="" aria-hidden="true">
         <span>Chess<span class="brand-light">Lytics</span></span>
       </a>
       <div class="topbar-right">
@@ -29,14 +30,14 @@
       <section class="hero" id="searchSection">
         <div class="eyebrow"><span class="eyebrow-line"></span> ANÁLISE INDEPENDENTE DE XADREZ</div>
         <h1>Entenda suas partidas.<br><span>Encontre seus padrões.</span></h1>
-        <p class="hero-copy">Consulte partidas públicas pelo nick e analise movimentos com o Stockfish no seu navegador. Sem login e sem enviar senha.</p>
+        <p class="hero-copy">Busque partidas públicas pelo nick e revise os lances com o Stockfish no navegador. Sem login.</p>
         <form id="searchForm" class="search-form">
           <label class="sr-only" for="usernameInput">Nick do Chess.com</label>
           <span class="input-prefix">@</span>
           <input id="usernameInput" name="username" autocomplete="off" spellcheck="false" maxlength="25" placeholder="Digite o nick do jogador" required>
           <button id="searchButton" type="submit"><span>ANALISAR JOGADOR</span><span class="button-arrow">↗</span></button>
         </form>
-        <div class="search-hint">Até 100 partidas públicas mais recentes · Xadrez clássico · Análise local</div>
+        <div class="search-hint">Até 100 partidas recentes · análise local</div>
         <div id="statusPanel" class="status-panel" hidden>
           <div class="status-head"><span id="statusTitle">Preparando análise</span><span id="statusCount">0%</span></div>
           <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
@@ -77,7 +78,7 @@
           <div class="games-layout">
             <div id="gamesList" class="games-list"></div>
             <article id="reviewPanel" class="panel review-panel">
-              <div class="review-empty"><div class="empty-board">♞</div><h3>Selecione uma partida</h3><p>Escolha um jogo da lista para abrir o tabuleiro, percorrer os movimentos e consultar as avaliações do motor.</p></div>
+              <div class="review-empty"><div class="empty-board">♞</div><h3>Selecione uma partida</h3><p>Abra o tabuleiro, percorra os lances e veja as avaliações do motor.</p></div>
             </article>
           </div>
         </section>
@@ -91,12 +92,12 @@
           <label>Profundidade do Stockfish<select id="depthSelect"><option value="10">Padrão — profundidade 10</option><option value="14" selected>Profunda — profundidade 14</option><option value="18">Muito profunda — profundidade 18</option></select><span>Profundidades maiores exigem mais tempo e processamento.</span></label>
           <label>Índice de precisão calculada<select id="accuracyScale"><option value="250">Mais sensível — escala 250 cp</option><option value="300" selected>Equilibrado — escala 300 cp</option><option value="400">Menos sensível — escala 400 cp</option></select><span>Altera somente a métrica própria, nunca a métrica oficial.</span></label>
         </div>
-        <p class="settings-warning">O motor leve Stockfish WASM está incluído neste site e é executado localmente no navegador. A primeira inicialização pode levar alguns segundos. A análise profunda de 100 partidas pode levar bastante tempo e aquecer o computador.</p>
+        <p class="settings-warning">O Stockfish roda localmente no navegador. Analisar muitas partidas pode demorar e usar bastante processamento.</p>
         <button id="saveSettings" class="primary-small">Salvar configurações</button> <button id="clearLocalData" class="text-button" type="button">Apagar dados locais</button>
       </section>
     </main>
 
-    <footer class="footer"><div>CHESSLYTICS <span>·</span> FERRAMENTA INDEPENDENTE</div><p>Não afiliado, patrocinado ou endossado pelo Chess.com. Utiliza dados públicos da PubAPI. Não solicita credenciais.</p><p>As avaliações e comentários são produzidos localmente pelo motor e por regras documentadas.</p></footer>
+    <footer class="footer"><div>CHESSLYTICS <span>·</span> FERRAMENTA INDEPENDENTE</div><p>Usa partidas públicas do Chess.com; não pede credenciais. Avaliações feitas localmente pelo Stockfish.</p></footer>
   </div>
   <script type="module" src="app.js"></script>
 </body>

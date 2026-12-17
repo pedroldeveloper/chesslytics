@@ -231,14 +231,14 @@ async function startSearch(username) {
     renderGames();
 
     if (!state.games.length) {
-      setStatus('Nenhuma partida encontrada', 100, 'Esse perfil não possui partidas públicas de xadrez disponíveis nos arquivos consultados.', 'CONCLUÍDO');
+      setStatus('Nenhuma partida encontrada', 100, 'Sem partidas públicas de xadrez nos arquivos consultados.', 'CONCLUÍDO');
       setBusy(false);
       return;
     }
 
     const newGames = state.games.filter(game => !game.analysis);
     if (!newGames.length) {
-      setStatus('Análises recuperadas', 100, 'Todas as partidas encontradas já estavam salvas neste navegador.', 'CACHE LOCAL');
+      setStatus('Análises recuperadas', 100, 'As partidas já estavam salvas neste navegador.', 'CACHE LOCAL');
       setBusy(false);
       return;
     }
@@ -349,7 +349,7 @@ async function analyzeQueue(games, warnings = []) {
   });
   try {
     $('#retryAnalysisButton').hidden = true;
-    setStatus('Carregando o motor', 0, 'Iniciando o Stockfish 19 WASM local e aguardando as respostas UCI (uciok e readyok).', 'MOTOR');
+    setStatus('Carregando o motor', 0, 'Iniciando Stockfish local…', 'MOTOR');
     await state.engine.initialize();
     for (let index = 0; index < games.length; index += 1) {
       const game = games[index];
@@ -373,7 +373,7 @@ async function analyzeQueue(games, warnings = []) {
     }
     const completed = state.games.filter(game => game.analysis).length;
     if (state.cancelled) {
-      setStatus('Análise cancelada', 0, `${completed} partidas concluídas foram salvas. As demais podem ser retomadas em uma nova consulta.`, 'CANCELADO');
+      setStatus('Análise cancelada', 0, `${completed} partidas salvas; o restante pode ser retomado depois.`, 'CANCELADO');
     } else {
       const failed = state.games.filter(game => game.cacheStatus === 'error').length;
       setStatus('Análise finalizada', 100, `${completed} de ${state.games.length} partidas analisadas${failed ? ` · ${failed} com falha` : ''}. Resultados parciais foram salvos localmente.`, 'CONCLUÍDO');
@@ -382,7 +382,7 @@ async function analyzeQueue(games, warnings = []) {
   } catch (error) {
     if (error.name !== 'AbortError') showError(error.message);
     $('#retryAnalysisButton').hidden = false;
-    setStatus('Motor indisponível', 0, 'As partidas foram importadas, mas o motor local não iniciou. Execute run-local.bat para instalar ou reparar os arquivos do Stockfish e tente novamente.', 'ERRO');
+    setStatus('Motor indisponível', 0, 'Execute run-local.bat para reparar o Stockfish e tente novamente.', 'ERRO');
   } finally {
     state.engine?.terminate();
     state.engine = null;
@@ -590,12 +590,13 @@ function renderBoard(fen, lastMove) {
 
 function renderCoachOverview(analysis) {
   const summary = buildGameCoachSummary(analysis);
-  if (!summary) return '<div class="coach-overview"><p>Não há lances do jogador com avaliação numérica suficiente para montar o resumo.</p></div>';
+  if (!summary) return '<div class="coach-overview"><p>Sem lances avaliados para resumir.</p></div>';
   const strongest = coachMoveLabel(summary.strongest);
   const weakest = coachMoveLabel(summary.weakest);
   return `
     <section class="coach-overview">
-      <div class="coach-overview-heading"><div><div class="coach-heading-brand"><img class="coach-avatar" src="assets/coach-monkey.svg" alt="" aria-hidden="true"><span class="coach-kicker">RELATÓRIO DO TREINADOR</span></div><h4>O que esta partida mostra</h4></div><span class="coach-source">Baseado no Stockfish</span></div>
+      <img class="coach-banner" src="assets/coach-banner.png" alt="Treinador ChessLytics ao lado de um tabuleiro de xadrez">
+      <div class="coach-overview-heading"><div><div class="coach-heading-brand"><img class="coach-avatar" src="assets/coach-avatar.png" alt="Treinador ChessLytics, um macaco de óculos roxos"><span class="coach-kicker">RELATÓRIO DO TREINADOR</span></div><h4>O que esta partida mostra</h4></div><span class="coach-source">Baseado no Stockfish</span></div>
       <div class="coach-overview-stats">
         <div><strong>${summary.strongCount}</strong><span>lances de alta precisão</span></div>
         <div><strong>${summary.goodCount}</strong><span>lances bons</span></div>
@@ -605,7 +606,7 @@ function renderCoachOverview(analysis) {
         <div class="coach-highlight coach-highlight-positive"><span>SEU LANCE MAIS PRECISO</span><strong>${escapeHtml(strongest)}</strong><small>${Math.round(summary.strongest.lossCp)} cp de perda estimada</small></div>
         <div class="coach-highlight coach-highlight-warning"><span>LANCE QUE MAIS MERECE REVISÃO</span><strong>${escapeHtml(weakest)}</strong><small>${Math.round(summary.weakest.lossCp)} cp de perda estimada</small></div>
       </div>
-      <p class="coach-disclaimer">Este resumo descreve somente os lances analisados nesta partida. Não é uma avaliação psicológica nem uma explicação gerada por IA; os comentários são construídos a partir das avaliações e variantes do motor.</p>
+      <p class="coach-disclaimer">Resumo dos lances analisados, com avaliações e variantes do Stockfish.</p>
     </section>`;
 }
 
@@ -613,17 +614,17 @@ function renderCoachCard(move, analysis) {
   const feedback = buildCoachFeedback(move, { isPlayerMove: move?.color === analysis.color });
   const variation = feedback.variation.length
     ? feedback.variation.map((san, index) => `<span class="coach-ply">${index + 1}. ${escapeHtml(san)}</span>`).join('')
-    : `<span class="coach-no-line">${analysis.coachVersion === 1 ? 'O motor não retornou uma variante principal legível para este lance.' : 'Esta análise foi salva por uma versão anterior e ainda não contém a linha principal. Use “Gerar linha do treinador” para atualizar somente esta partida.'}</span>`;
+    : `<span class="coach-no-line">${analysis.coachVersion === 1 ? 'O motor não retornou uma variante legível.' : 'Análise antiga sem variante. Use “Gerar linha do treinador” para atualizar.'}</span>`;
   return `
     <section class="coach-card ${move && ['mistake', 'blunder', 'inaccuracy'].includes(move.category) ? 'coach-card-warning' : 'coach-card-positive'}">
-      <div class="coach-card-heading"><div class="coach-heading-brand"><img class="coach-avatar" src="assets/coach-monkey.svg" alt="" aria-hidden="true"><span class="coach-kicker">COMENTÁRIO DO TREINADOR</span></div><span class="coach-actor">${escapeHtml(feedback.actor || 'ORIENTAÇÃO')}</span></div>
+      <div class="coach-card-heading"><div class="coach-heading-brand"><img class="coach-avatar" src="assets/coach-avatar.png" alt="Treinador ChessLytics, um macaco de óculos roxos"><span class="coach-kicker">COMENTÁRIO DO TREINADOR</span></div><span class="coach-actor">${escapeHtml(feedback.actor || 'ORIENTAÇÃO')}</span></div>
       <h4>${escapeHtml(feedback.title)}</h4>
       <p class="coach-explanation">${escapeHtml(feedback.explanation)}</p>
-      <div class="coach-reason"><span>POR QUE FUNCIONOU / ONDE ESTÁ O PROBLEMA</span><p>${escapeHtml(feedback.reason)}</p></div>
-      <div class="coach-better"><span>MELHOR ESCOLHA</span><strong>${escapeHtml(feedback.betterMove)}</strong></div>
-      <div class="coach-variation"><span>LINHA PRINCIPAL DO STOCKFISH</span><div>${variation}</div></div>
+      <div class="coach-reason"><span>POR QUE</span><p>${escapeHtml(feedback.reason)}</p></div>
+      <div class="coach-better"><span>MELHOR LANCE</span><strong>${escapeHtml(feedback.betterMove)}</strong></div>
+      <div class="coach-variation"><span>VARIANTE DO STOCKFISH</span><div>${variation}</div></div>
       <div class="coach-focus"><span>FOCO DE TREINO</span><p>${escapeHtml(feedback.focus)}</p></div>
-      <p class="coach-disclaimer">Comentário automático baseado na avaliação do Stockfish, na perda estimada e na linha principal. A variante é uma sugestão do motor, não a única sequência legal possível.</p>
+      <p class="coach-disclaimer">Comentário baseado no Stockfish. A variante é uma sugestão, não a única opção legal.</p>
     </section>`;
 }
 
@@ -657,7 +658,7 @@ function renderReview(game) {
     </div>
     ${renderCoachCard(selectedMove, analysis)}
     <div class="analysis-details"><div class="detail-box"><span>AVALIAÇÃO DA POSIÇÃO</span><strong>${formatEval(evalValue)}</strong></div><div class="detail-box"><span>PERDA ESTIMADA</span><strong>${formatLoss(selectedMove?.lossCp)}</strong></div><div class="detail-box"><span>SUA PRECISÃO CALCULADA</span><strong>${formatPercent(analysis.ownAccuracy)}</strong></div><div class="detail-box"><span>PRECISÃO DO ADVERSÁRIO</span><strong>${formatPercent(opponentAccuracy)}</strong></div><div class="detail-box"><span>SUA PRECISÃO OFICIAL</span><strong>${ownOfficial === null ? 'Não disponível' : formatPercent(ownOfficial)}</strong></div><div class="detail-box"><span>PRECISÃO OFICIAL DO ADVERSÁRIO</span><strong>${opponentOfficial === null ? 'Não disponível' : formatPercent(opponentOfficial)}</strong></div></div>
-    <p class="review-note">Avaliação local produzida pelo Stockfish WASM em profundidade ${analysis.depth}. Os comentários do treinador são automáticos e baseados nas avaliações e variantes UCI do motor; não são explicações de uma IA generativa. A precisão própria é a média exponencial das perdas de avaliação das jogadas do jogador selecionado.</p>`;
+    <p class="review-note">Stockfish local · profundidade ${analysis.depth}. Precisão: média exponencial das perdas do jogador.</p>`;
   renderBoard(fen, selectedMove);
 }
 
@@ -789,7 +790,7 @@ $('#saveSettings').addEventListener('click', () => {
   state.settings = { depth: Number($('#depthSelect').value), scale: Number($('#accuracyScale').value) };
   localStorage.setItem('chessscope-settings', JSON.stringify(state.settings));
   $('#settingsSection').hidden = true;
-  setStatus('Configurações salvas', 100, 'As novas configurações serão utilizadas nas próximas análises.', 'CONFIGURAÇÕES');
+  setStatus('Configurações salvas', 100, 'Novas opções aplicadas às próximas análises.', 'CONFIGURAÇÕES');
 });
 $('#clearLocalData').addEventListener('click', async () => {
   if (!confirm('Apagar todas as análises e o histórico armazenados neste navegador?')) return;
