@@ -1,0 +1,6 @@
+*.zip
+prompt_codex_chesslytics.txt
+_inspection/
+_backup_chessscope_1.1.0/
+_pagesim/
+node_modules/
