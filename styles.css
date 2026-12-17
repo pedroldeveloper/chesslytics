@@ -352,3 +352,7 @@ body{background:radial-gradient(ellipse at 50% -28%,rgba(255,255,255,.035),trans
 .coach-ply{background:#111113;border-color:#29292d;color:#e6e6e8}
 :focus-visible{outline:2px solid #d7d7dc;outline-offset:3px;box-shadow:0 0 0 5px #514064}
 ::selection{color:#fff;background:#392d46}
+.search-form:focus-within{border-color:#34353b;box-shadow:0 16px 48px #0008}
+#usernameInput:focus,#usernameInput:focus-visible{outline:0;box-shadow:none}
+.search-form button{height:42px;padding:0 14px;gap:8px;font-size:12.4px;border-radius:9px;letter-spacing:.035em}
+.search-form .button-arrow{font-size:18px}
